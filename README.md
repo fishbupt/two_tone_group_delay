@@ -4,14 +4,16 @@ PyQt6 + Matplotlib 桌面工具。仿真固定标称 LO、RF→IF 下变频的�
 
 ## 运行
 
-解压后，在包含 `main.py` 的目录打开终端。使用 Python 3.10 或更新版本。
+先安装 [uv](https://docs.astral.sh/uv/getting-started/installation/)，然后在仓库根目录运行以下命令。Windows、Linux 和 macOS 使用相同命令。
 
-```powershell
-py -m pip install -r requirements.txt
-py main.py
+```sh
+uv sync --locked
+uv run --locked python main.py
 ```
 
-Linux 或 macOS 可将上述 `py` 换成 `python3`。
+项目支持 Python 3.10 或更新版本，由 uv 管理虚拟环境和依赖。`uv.lock` 记录解析结果。日常启动时可直接运行 `uv run --locked python main.py`，uv 会在需要时同步环境。
+
+修改依赖时用 `uv add <包名>` 或 `uv remove <包名>`，并一起提交 `pyproject.toml` 和 `uv.lock`。
 
 ## 使用
 
